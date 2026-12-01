@@ -36,7 +36,8 @@ def pr_event():
 
 
 @pytest.mark.parametrize('path,scope,cells,package', [
-    ('README.md', 'docs', 4, False),
+    ('README.md', 'docs', 4, True),
+    ('docs/README.md', 'docs', 4, False),
     ('src/rpipe/structure/model/factory.py', 'affected', 2, True),
     ('src/rpipe/flow/worker.py', 'full', 4, True),
     ('studies/_template/study.yaml', 'full', 4, True),
@@ -237,7 +238,8 @@ def test_artifact_redirect_keeps_token_on_github_api_only(ci, monkeypatch):
     assert calls[0].get_header('Authorization') == 'Bearer test-token'
 
 
-def test_document_plan_and_required_gate_run_without_site_packages(tmp_path):
+@pytest.mark.parametrize('document,package', [('README.md', True), ('AGENTS.md', False)])
+def test_document_plan_and_required_gate_run_without_site_packages(tmp_path, document, package):
     repo = tmp_path / 'repo'
     tests = repo / 'tests'
     tests.mkdir(parents=True)
@@ -248,11 +250,11 @@ def test_document_plan_and_required_gate_run_without_site_packages(tmp_path):
                                        '-c', 'user.email=ci@example.invalid', '-c', 'commit.gpgsign=false',
                                        '-C', str(repo), *args]).decode().strip()
     git('init', '-q')
-    (repo / 'README.md').write_text('# Base\n')
+    (repo / document).write_text('# Base\n')
     git('add', '.')
     git('commit', '-qm', 'base')
     base = git('rev-parse', 'HEAD')
-    (repo / 'README.md').write_text('# Updated\n')
+    (repo / document).write_text('# Updated\n')
     git('commit', '-qam', 'documentation')
     event = tmp_path / 'event.json'
     event.write_text(json.dumps({'pull_request': {'number': 7, 'base': {'sha': base, 'ref': 'dev'},
@@ -267,7 +269,7 @@ def test_document_plan_and_required_gate_run_without_site_packages(tmp_path):
                                  cwd=repo, env=env, capture_output=True, text=True, timeout=15)
     assert plan_result.returncode == 0, plan_result.stderr
     plan = json.loads((tmp_path / 'rpipe-ci/plan.json').read_text())
-    assert not plan['cpu'] and not plan['package']
+    assert not plan['cpu'] and plan['package'] == package
     env.update(PLAN_JSON=json.dumps(plan), PLAN_RESULT='success', JOB_RESULT='skipped')
     result = subprocess.run([sys.executable, '-S', str(tests / 'ci.py'), 'gate', '--kind', 'unit'],
                             cwd=repo, env=env, capture_output=True, text=True, timeout=15)

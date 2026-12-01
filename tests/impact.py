@@ -54,7 +54,7 @@ def selection(paths: list[str]) -> dict:
     scope = 'full' if full else 'affected' if targets else 'docs' if docs else 'empty'
     return {'scope': scope, 'changed': sorted(set(paths)), 'documents': docs,
             'targets': [] if full else sorted(targets),
-            'package_required': full,
+            'package_required': full or 'README.md' in docs,
             'reason': {'full': 'shared code, execution configuration, tooling, packaging or unknown path',
                        'affected': 'science components and their consumers, or explicitly changed test files',
                        'docs': 'Markdown local file references', 'empty': 'no changed files'}[scope]}
