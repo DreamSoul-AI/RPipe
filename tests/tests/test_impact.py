@@ -12,19 +12,21 @@ selection = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(selection)
 
 
-@pytest.mark.parametrize('paths,scope', [
-    ([], 'empty'), (['README.md', 'AGENTS.md'], 'docs'),
-    (['studies/_template/study.yaml'], 'full'), (['pyproject.toml'], 'full'),
-    (['src/rpipe/flow/worker.py'], 'full'), (['tests/conftest.py'], 'full'),
-    (['.github/workflows/unit-tests.yml'], 'full'),
-    (['src/rpipe/structure/algorithm/metrics.py'], 'affected'),
-    (['README.md', 'src/rpipe/structure/model/factory.py'], 'affected'),
-    (['README.md', 'src/rpipe/structure/control.py'], 'full'),
+@pytest.mark.parametrize('paths,scope,package', [
+    ([], 'empty', False),
+    (['README.md', 'AGENTS.md'], 'docs', True),
+    (['docs/README.md'], 'docs', False),
+    (['studies/_template/study.yaml'], 'full', True), (['pyproject.toml'], 'full', True),
+    (['src/rpipe/flow/worker.py'], 'full', True), (['tests/conftest.py'], 'full', True),
+    (['.github/workflows/unit-tests.yml'], 'full', True),
+    (['src/rpipe/structure/algorithm/metrics.py'], 'affected', False),
+    (['README.md', 'src/rpipe/structure/model/factory.py'], 'affected', True),
+    (['README.md', 'src/rpipe/structure/control.py'], 'full', True),
 ])
-def test_selection_preserves_shared_contracts(paths, scope):
+def test_selection_preserves_shared_contracts(paths, scope, package):
     plan = selection.selection(paths)
     assert plan['scope'] == scope
-    assert plan['package_required'] == (scope == 'full')
+    assert plan['package_required'] == package
     if scope == 'affected':
         assert set(selection.JOURNEYS) <= set(plan['targets'])
         assert 'tests/studies' in plan['targets']
