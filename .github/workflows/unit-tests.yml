@@ -12,6 +12,10 @@ on:
 
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.base_ref == 'dev' && github.run_attempt == '1' && format('dev-pr-{0}', github.event.pull_request.number) || format('run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.base_ref == 'dev' && github.run_attempt == '1' }}
+
 permissions:
   contents: read
 
