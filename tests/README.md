@@ -63,7 +63,7 @@ python tests/run.py --offline -- tests/tests/test_ci.py tests/tests/test_impact.
 
 本次完整代码PR实际806秒，dev复用检查21秒，两轮CI合计827秒（13分47秒，不含人工间隔）。完整PR并未显示明显提速，主要收益是dev不再重复完整矩阵。旧约27分钟来自不同候选，只作历史参照。实际结果与适用范围见[运行记录](<../docs/运行记录 Run Record/2026-11-26 本地测试选择与耗时对比.md#自动-ci-本地改稿验证>)。
 
-采用[测试规范 代码](https://dreamsoul.feishu.cn/docx/KE4IdW6EWoKdvExSkdvcjTJFnsf)。项目执行命令及资源边界从[README](../README.md)进入，当前整改与验收从[开发计划](<../docs/开发计划 Development Plan 研究流水线.md>)进入。这里维护实际镜像、目标映射与例外，不复制研发计划。
+采用[测试规范 代码](https://dreamsoul.feishu.cn/docx/KE4IdW6EWoKdvExSkdvcjTJFnsf)。项目执行命令及资源边界从[README](../README.md)进入，当前整改与验收从[开发计划](<../docs/开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>)进入。这里维护实际镜像、目标映射与例外，不复制研发计划。
 
 | **镜像位置** | **被测程序及落位** |
 | --- | --- |

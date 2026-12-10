@@ -216,7 +216,7 @@ python -m rpipe status studies/_template --run-root <external-run-root>
 python -m rpipe report studies/_template --run-root <external-run-root>
 ```
 
-复制模板后的完整短流程见[从模板开始一个小研究](#从模板开始一个小研究)，已完成整改与验收见[开发计划](<开发计划 Development Plan 研究流水线.md#四模板使用走查与下一批工作>)。训练的有效 num_epochs 和 num_steps 同时非空时拒绝。切换成纯步数训练时，清除不再采用的 epoch 条件，或在实际覆盖位置显式设为 null，再核有效配置。合法 epoch 预算内部推导更新数不属于第二份输入。
+复制模板后的完整短流程见[从模板开始一个小研究](#从模板开始一个小研究)，已完成整改与验收见[开发计划](<开发计划 Development Plan/开发计划 Development Plan 研究流水线.md#四模板使用走查与下一批工作>)。训练的有效 num_epochs 和 num_steps 同时非空时拒绝。切换成纯步数训练时，清除不再采用的 epoch 条件，或在实际覆盖位置显式设为 null，再核有效配置。合法 epoch 预算内部推导更新数不属于第二份输入。
 
 **`_template` 当前是 MNIST/CUDA、20 epoch 示例，不是离线 CPU smoke。** 复制后先在研究计划登记问题、条件和判据，再核有效声明、数据/模型来源、设备、精度与预算。plan 不下载或训练。模板配置注释指向本节。离线合成安装旅程由 tests/package_smoke.py 提供，不能外推到模板科学实验。
 
@@ -276,4 +276,4 @@ python tests/run.py --core --results-root <external-test-root> --timeout-seconds
 
 现有工作流在 dev/main 的 PR 和 push 上运行 CPU 矩阵（Ubuntu/Windows × Python3.10/3.13）及两平台 Python3.10 打包安装，另在 PR 检查分支方向。CPU 作业归档统一测试回执和命令日志，打包作业归档构建/安装日志及已生成的 wheel/sdist smoke 工作区。上传在成功或失败后均尝试执行，缺少文件时明确失败；artifact 名包含矩阵、Actions run/attempt 和检出 SHA，保留7天。日志管道使用 Bash pipefail，不吞测试或构建失败。平台强制终止、runner 丢失或上传服务不可用时可能无完整归档，不能将未上传当作通过。工作流声明、远端实际结果与分支保护不是同一事实，不把配置存在记为当前 HEAD 已通过。
 
-历史验证按实际提交、环境和配方解释，见[使用走查](<运行记录 Run Record/2026-11-02 模板使用走查.md>)、[外部路径与 CPU 旅程](<运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)及[科学研究计划](<研究计划 Research Plan 研究流水线.md>)。工程测试不替代科学验收。
+历史验证按实际提交、环境和配方解释，见[使用走查](<运行记录 Run Record/2026-11-02 模板使用走查.md>)、[外部路径与 CPU 旅程](<运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)及[科学研究计划](<研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)。工程测试不替代科学验收。
