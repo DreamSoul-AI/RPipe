@@ -274,3 +274,10 @@ Desktop.ini
 
 /.local/
 /.shared/
+
+# Workspace local configuration and system metadata.
+USER.md
+.tmp/
+.local/
+.shared
+desktop.ini
