@@ -54,7 +54,7 @@
 
 - 经验按主题记录问题、做法、适用条件与证据，沿用项目现有入口。新项目可按需使用 `docs/经验 Learnings/`。
 
-- 新增双语调研文档采用“通用调研 General Search”和“文献调研 Literature Search”。需要集中维护正文、大纲和索引时，按课题组织到现有入口或 `docs/调研 Search/`。既有文件按项目约定维护。
+- 新增双语调研文档采用“通用调研 General Search”和“文献调研 Literature Search”。正文、大纲和索引按课题就近组织，通用调研与文献调研分别维护；沿用下文已确认的职责目录，不额外套调研总目录。
 
 
 
@@ -93,3 +93,5 @@
 - 2026年12月11日复核：[Workspace a4d06de](https://github.com/DreamSoul-AI/workspace/tree/a4d06de9580ee3a7378373855d63b886ab8f6ffb)。12月3日的目标模式与Python环境条款仍适用；词库条款按当前正式模板更新为技能及既有入口协作，Python环境核对只在实现与设计节保留一处。仅采用这些相关增量，保留项目专有约定和原整版基线；不表示已同步其余模板变化。
 
 - 2026年12月11日本地整版复核：[Workspace 3a016a8](https://github.com/DreamSoul-AI/workspace/tree/3a016a802c1a63fe382caeff18edf7c6c8ddf47f)。将当前研发模板适用增量合入本仓AGENTS.md，保留RPipe宿主源码例外、项目入口与经验保全条款；REPO.md继续保留项目专有约定。空白USER模板仅随正式版本调整字段顺序，不创建或填写真实个人文件。本仓无项目级Knowledge采用清单或技能安装，故未修改全局安装；本次未核对飞书正文一致性。
+
+- 2026年12月17日目录职责局部采用：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d)。通用调研、文献调研、设计、两类计划与记录按各自职责维护，不再默认新增 `docs/调研 Search/` 包装。现行布局及真实消费者例外按本仓说明，保留原整版基线及项目约定；不表示已同步其他模板变化。
