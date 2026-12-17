@@ -9,8 +9,8 @@ RPipe 是可直接修改的研究流水线模板。先从[项目首页](../READM
 | 文档 | 回答的问题 |
 | --- | --- |
 | [使用指南](<使用指南 Usage Guide 研究流水线.md>) | 怎样配置、运行和修改模板？ |
-| [通用调研](<通用调研 General Search/通用调研 General Search 研究流水线.md>) | 工程问题、机制、方案和依据是什么？ |
-| [文献调研](<文献调研 Literature Search/文献调研 Literature Search 研究流水线.md>) | 前人研究、证据和研究缺口是什么？ |
+| [通用调研](<通用调研 General Search/研究流水线 通用调研 General Search.md>) | 工程问题、机制、方案和依据是什么？ |
+| [文献调研](<文献调研 Literature Search/研究流水线 文献调研 Literature Search.md>) | 前人研究、证据和研究缺口是什么？ |
 | [代码架构设计](<代码架构设计 Code Architecture Design/代码架构设计 Code Architecture Design 研究流水线.md>) | 职责、能力、结构、流程和质量目标如何组织？ |
 | [代码结构设计](<代码结构设计 Code Structure Design/代码结构设计 Code Structure Design 研究流水线.md>) | 架构如何映射到目录、模块、接口和依赖？ |
 | [开发计划](<开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>) | 接下来实现什么、为何做、怎样验收？ |
