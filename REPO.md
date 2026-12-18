@@ -95,3 +95,8 @@
 - 2026年12月11日本地整版复核：[Workspace 3a016a8](https://github.com/DreamSoul-AI/workspace/tree/3a016a802c1a63fe382caeff18edf7c6c8ddf47f)。将当前研发模板适用增量合入本仓AGENTS.md，保留RPipe宿主源码例外、项目入口与经验保全条款；REPO.md继续保留项目专有约定。空白USER模板仅随正式版本调整字段顺序，不创建或填写真实个人文件。本仓无项目级Knowledge采用清单或技能安装，故未修改全局安装；本次未核对飞书正文一致性。
 
 - 2026年12月17日目录职责局部采用：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d)。通用调研、文献调研、设计、两类计划与记录按各自职责维护，不再默认新增 `docs/调研 Search/` 包装。现行布局及真实消费者例外按本仓说明，保留原整版基线及项目约定；不表示已同步其他模板变化。
+
+
+## 当前 docs 文档布局
+
+当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。
