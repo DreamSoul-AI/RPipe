@@ -36,7 +36,7 @@ Study 至少有 `study.yaml` 和 `experiment_config.yaml`。因素轴展开为 E
 
 ### 数据、模型与大产出（本项目约定）
 
-本节作为本项目的执行约定，共用条款仍按跨项目适用性评估。2026年11月2日已用独立小文件核部分Windows本机能力，具体实测范围见本节末及[运行记录](<运行记录 Run Record/2026-11-02 四项整改验证.md>)，不外推未验证平台或后端。已有长实验使用其固定路径与运行身份，本轮不在运行中迁移输入、缓存或产出。
+本节作为本项目的执行约定，共用条款仍按跨项目适用性评估。2026年11月2日已用独立小文件核部分Windows本机能力，具体实测范围见本节末及[运行记录](<记录 Records/运行记录 Run Record/2026-11-02 四项整改验证.md>)，不外推未验证平台或后端。已有长实验使用其固定路径与运行身份，本轮不在运行中迁移输入、缓存或产出。
 
 1. 原始数据、大模型权重、派生缓存、checkpoint及大产出放在源码checkout之外。多个项目可共用中央原始数据或模型根，缓存与可写产出按项目隔离，正式输出再按Study/version区分。输入根、输出根和证据根须核真实路径、权限与包含关系，不将output放进data/model内，也不让清理输出触及共用输入。
 2. 首次使用、换机或路径变化时，Agent根据机器和已有布局提出具体位置，由用户确认；确认后复用，不逐次询问。项目使用者填写以下本机记录，不能照抄另一台机器的盘符。实际值保留在用户的本机配置记录中，不写死为团队默认路径，也不包含凭据。下表是人工确认模板，不是已实现的自动配置加载接口；执行命令仍须显式传入实际支持的路径参数。
@@ -84,7 +84,7 @@ x = torch.tensor(sample['x'], dtype=torch.float32)
 y = torch.tensor(sample['y'], dtype=torch.long)
 ```
 
-这段放在已导入torch的builder内。读取代码与实际形状、类别及预处理由研究项目维护，不能因使用外部路径静默改变科学条件。全新项目副本已按此方式完成链接配置及两个CPU Run，见[本轮验证记录](<运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)的“新项目副本采用验收”。
+这段放在已导入torch的builder内。读取代码与实际形状、类别及预处理由研究项目维护，不能因使用外部路径静默改变科学条件。全新项目副本已按此方式完成链接配置及两个CPU Run，见[本轮验证记录](<记录 Records/运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)的“新项目副本采用验收”。
 
 配置后，可从output入口取得真实运行根，再执行下节流程：
 
@@ -93,7 +93,7 @@ $runRoot = python -c "from pathlib import Path; print(Path('output').resolve())"
 python -m rpipe plan studies/my_study --run-root "$runRoot" --show-config
 ```
 
-plan也接受该入口并在规格中解析成真实根；监管和输出监控使用真实根，运行树里的shared不能替换为指向树外的目录链接。2026年11月4日本机已完成两个symbolic link、重复配置、原生CPU两步训练及自身best独立评测，输入哈希不变、输出在外部且所属进程闭合，见[本轮验证记录](<运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)。该脚本已进入仓库 main，但已发布的 v0.5.0 制品不包含它。使用范围不外推其他系统、真实数据迁移或科学质量。
+plan也接受该入口并在规格中解析成真实根；监管和输出监控使用真实根，运行树里的shared不能替换为指向树外的目录链接。2026年11月4日本机已完成两个symbolic link、重复配置、原生CPU两步训练及自身best独立评测，输入哈希不变、输出在外部且所属进程闭合，见[本轮验证记录](<记录 Records/运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)。该脚本已进入仓库 main，但已发布的 v0.5.0 制品不包含它。使用范围不外推其他系统、真实数据迁移或科学质量。
 
 ## 从模板开始一个小研究
 
@@ -216,7 +216,7 @@ python -m rpipe status studies/_template --run-root <external-run-root>
 python -m rpipe report studies/_template --run-root <external-run-root>
 ```
 
-复制模板后的完整短流程见[从模板开始一个小研究](#从模板开始一个小研究)，已完成整改与验收见[开发计划](<开发计划 Development Plan/开发计划 Development Plan 研究流水线.md#四模板使用走查与下一批工作>)。训练的有效 num_epochs 和 num_steps 同时非空时拒绝。切换成纯步数训练时，清除不再采用的 epoch 条件，或在实际覆盖位置显式设为 null，再核有效配置。合法 epoch 预算内部推导更新数不属于第二份输入。
+复制模板后的完整短流程见[从模板开始一个小研究](#从模板开始一个小研究)，已完成整改与验收见[开发计划](<开发计划 Development Plan 研究流水线.md#四模板使用走查与下一批工作>)。训练的有效 num_epochs 和 num_steps 同时非空时拒绝。切换成纯步数训练时，清除不再采用的 epoch 条件，或在实际覆盖位置显式设为 null，再核有效配置。合法 epoch 预算内部推导更新数不属于第二份输入。
 
 **`_template` 当前是 MNIST/CUDA、20 epoch 示例，不是离线 CPU smoke。** 复制后先在研究计划登记问题、条件和判据，再核有效声明、数据/模型来源、设备、精度与预算。plan 不下载或训练。模板配置注释指向本节。离线合成安装旅程由 tests/package_smoke.py 提供，不能外推到模板科学实验。
 
@@ -257,11 +257,11 @@ provenance.inputs 可固定外部文件或目录清单，未固定 path/stats_pa
 
 默认 Budget 拒绝硬内存限制和同进程硬超时。Windows 有启用的 Study hook、recipe、DataLoader worker 或 HF 后端时，普通 run 的硬超时仍拒绝。执行命令作用域中的 Ctrl+C 请求同一 Cancellation，父进程通过绑定本 attempt 的标记通知科学进程；算法在只读检查点合作退出。协作和所属资源强停均受清理时限约束，硬超时不延长为合作宽限；不能确认关闭时保留 unknown 和 owner，不承诺任意阻塞代码都可立即合作退出。
 
-main_probe参考侧训练、周期评测和自身best独立评测也使用同一只读取消检查器，在请求批次及交回观测前检查；已经进入的一次阻塞读取不能被合作检查器抢占，实际边界与关闭证据见[参考侧取消记录](<运行记录 Run Record/2026-10-29 参考侧合作取消验证.md>)。
+main_probe参考侧训练、周期评测和自身best独立评测也使用同一只读取消检查器，在请求批次及交回观测前检查；已经进入的一次阻塞读取不能被合作检查器抢占，实际边界与关闭证据见[参考侧取消记录](<记录 Records/运行记录 Run Record/2026-10-29 参考侧合作取消验证.md>)。
 
 Windows 可另选 flow.supervision.supervise / rpipe supervise。CLI 必须显式提供 --run-root、--evidence-dir、--run-seconds、--batch-seconds、--rss-bytes、--output-bytes，另可设置 --poll-seconds 与 --cleanup-seconds。匿名 Job 监管本批协调者、worker 和后代，入组后才放行，首败、质量 False、证据不全、观察失败或超限即停后续派发。
 
-RSS 与输出是采样停止线，可能漏峰或超调，**不是硬内存或磁盘配额**。须使用专用外部运行根与新建独立证据根，保留原 Run owner/unknown 协议，其他平台拒绝此入口。按本机硬件、准入实测及当前执行授权设置预算，换机重新核环境、硬件和停止线。039c941的完整研究矩阵已按记录验收，当前工程候选未重新做完整矩阵，不继承旧SHA的科学验收。详细计量与清理合同见架构第四章；本次停止本机实验、推送与换机重新执行的边界见[交接记录](<开发记录 Development Record/2026-10-30 跨电脑交接.md>)。
+RSS 与输出是采样停止线，可能漏峰或超调，**不是硬内存或磁盘配额**。须使用专用外部运行根与新建独立证据根，保留原 Run owner/unknown 协议，其他平台拒绝此入口。按本机硬件、准入实测及当前执行授权设置预算，换机重新核环境、硬件和停止线。039c941的完整研究矩阵已按记录验收，当前工程候选未重新做完整矩阵，不继承旧SHA的科学验收。详细计量与清理合同见架构第四章；本次停止本机实验、推送与换机重新执行的边界见[交接记录](<记录 Records/开发记录 Development Record/2026-10-30 跨电脑交接.md>)。
 
 ## 测试与验证
 
@@ -276,4 +276,4 @@ python tests/run.py --core --results-root <external-test-root> --timeout-seconds
 
 现有工作流在 dev/main 的 PR 和 push 上运行 CPU 矩阵（Ubuntu/Windows × Python3.10/3.13）及两平台 Python3.10 打包安装，另在 PR 检查分支方向。CPU 作业归档统一测试回执和命令日志，打包作业归档构建/安装日志及已生成的 wheel/sdist smoke 工作区。上传在成功或失败后均尝试执行，缺少文件时明确失败；artifact 名包含矩阵、Actions run/attempt 和检出 SHA，保留7天。日志管道使用 Bash pipefail，不吞测试或构建失败。平台强制终止、runner 丢失或上传服务不可用时可能无完整归档，不能将未上传当作通过。工作流声明、远端实际结果与分支保护不是同一事实，不把配置存在记为当前 HEAD 已通过。
 
-历史验证按实际提交、环境和配方解释，见[使用走查](<运行记录 Run Record/2026-11-02 模板使用走查.md>)、[外部路径与 CPU 旅程](<运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)及[科学研究计划](<研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)。工程测试不替代科学验收。
+历史验证按实际提交、环境和配方解释，见[使用走查](<记录 Records/运行记录 Run Record/2026-11-02 模板使用走查.md>)、[外部路径与 CPU 旅程](<记录 Records/运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)及[科学研究计划](<研究计划 Research Plan 研究流水线.md>)。工程测试不替代科学验收。
