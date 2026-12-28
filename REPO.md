@@ -102,3 +102,5 @@
 当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。
 
 - 2026年12月27日适用增量：[Workspace 2eab7d4](https://github.com/DreamSoul-AI/workspace/tree/2eab7d465178b34988bbe8430716d1199bc13272)（[正式 PR #176](https://github.com/DreamSoul-AI/workspace/pull/176)）。从本地起稿即按本次要求、交付平台、项目默认和个人默认选择文档规范，采用完整系列名、类型接课题及正文全名加大纲的命名规则，并更新共用规则的中文章节层级与规范名称入口。仅局部采用相关规则和现有空白个人模板字段，保留已确认的命名例外、项目布局、业务正文、源码、个人配置及原整版采用基线，不据此批量改名或发布业务成果。
+
+- 2026年12月28日适用增量：[Workspace 8439592](https://github.com/DreamSoul-AI/workspace/tree/8439592991174e0c1bab411b7c83f81474b86506)。采用可见个人配置入口与相对链接、私有同步范围保留、本地及远端算力使用边界；仅补已有空白个人模板的可选字段，保留项目专有约定、真实个人配置、原整版基线和其他在途改动。
